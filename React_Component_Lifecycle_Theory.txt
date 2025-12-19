@@ -1,0 +1,53 @@
+Component Lifecycle & Cleanup Function (React - Functional Components)
+
+a) Component Lifecycle in React Functional Components
+
+In React functional components, lifecycle behavior is managed using the useEffect hook.
+
+1) Mount Phase
+useEffect(() => {
+  // runs once when component mounts
+}, []);
+
+- Runs once after the first render
+- Used for API calls, timers, subscriptions
+
+2) Update Phase
+useEffect(() => {
+  // runs when dependencies change
+}, [dependencies]);
+
+- Runs whenever dependency values change
+- Used to respond to state or prop updates
+
+3) Unmount Phase
+useEffect(() => {
+  return () => {
+    // cleanup logic
+  };
+}, []);
+
+- Runs when component is removed from the DOM
+
+
+b) What is a Cleanup Function? Why Is It Needed?
+
+A cleanup function is a function returned from inside useEffect.
+It runs before the component unmounts or before the effect runs again.
+
+Example:
+useEffect(() => {
+  const timer = setInterval(() => {
+    console.log("Running...");
+  }, 1000);
+
+  return () => {
+    clearInterval(timer);
+  };
+}, []);
+
+Why it is needed:
+- Prevents memory leaks
+- Clears timers and intervals
+- Removes event listeners
+- Improves performance and stability
